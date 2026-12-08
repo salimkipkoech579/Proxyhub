@@ -1,0 +1,9 @@
+[
+  {
+    "email": "salimkipkoech579@gmail.com",
+    "passwordHash": "scrypt$4c813eb6f1d5cc77c324fea9e21d5f5d$7b6657d047bbbcbe1be7b7081692a7cb6cb12c5dbb508c74cf8c4e633c44fc6c0e1a50a81733102487f490bdda6d86ea23f6eb7aff09f265cc85c0e51507ab28",
+    "createdAt": "2026-12-08T08:13:51.821Z",
+    "welcomeEmailStatus": "FAILED",
+    "welcomeEmailUpdatedAt": "2026-12-08T08:13:54.068Z"
+  }
+]

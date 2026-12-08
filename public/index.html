@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7fc">
+  <meta name="description" content="ProxyHub — residential, ISP, mobile and datacenter proxy services.">
+  <title>ProxyHub — Proxy marketplace</title>
+  <link rel="icon" type="image/svg+xml" href="/proxyhubicon.jpeg">
+  <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-view="overview" aria-label="ProxyHub overview">
+        <span class="brand-mark"><img src="/proxyhubicon.jpeg" width="56" height="56" alt="" /></span>
+      </a>
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <div class="nav-caption">MAIN MENU</div>
+        <button class="nav-link active" data-view="overview"><span>◫</span> Overview</button>
+        <button class="nav-link" data-view="dashboard"><span>▦</span> Dashboard</button>
+        <button class="nav-link" data-view="store"><span>▤</span> All proxies</button>
+        <button class="nav-link" data-view="legacy-plans"><span>◷</span> Hourly & long-term plans</button>
+        <div class="nav-caption">PROXIES <span>⌄</span></div>
+        <button class="nav-link category-link" data-category="fb-marketplace"><i class="category-dot dot-blue"></i> FB
+          Marketplace</button>
+        <button class="nav-link category-link" data-category="premium-residential"><i
+            class="category-dot dot-violet"></i> Premium Residential</button>
+        <button class="nav-link category-link" data-category="static-isp"><i class="category-dot dot-green"></i> Static
+          ISP</button>
+        <button class="nav-link category-link" data-category="datacenter"><i class="category-dot dot-orange"></i>
+          Datacenter</button>
+        <button class="nav-link category-link" data-category="mobile"><i class="category-dot dot-pink"></i>
+          Mobile</button>
+        <button class="nav-link category-link" data-category="rotating-residential"><i
+            class="category-dot dot-cyan"></i> Rotating Residential</button>
+        <div class="nav-caption">MANAGE</div>
+        <button class="nav-link" data-view="orders"><span>▣</span> Order history</button>
+        <button class="nav-link" data-view="support"><span>◉</span> Support tickets</button>
+        <button class="nav-link" data-view="wallet"><span>◈</span> Proxy wallet</button>
+        <button class="nav-link" data-view="notifications"><span>♧</span> Notifications</button>
+        <button class="nav-link" data-view="account"><span>◎</span> My account</button>
+        <div class="nav-caption">HELP & POLICIES</div>
+        <button class="nav-link" data-view="policies"><span>▧</span> FAQ & rules</button>
+        <button class="nav-link" data-view="refunds"><span>↶</span> Refund policy</button>
+        <button class="nav-link" data-view="terms"><span>▤</span> Terms & conditions</button>
+        <button class="nav-link" data-view="docs"><span>⌘</span> Documentation</button>
+        <button class="nav-link" data-view="contact"><span>◎</span> Support center</button>
+        <button class="nav-link" data-view="contact"><span>✉</span> Contact support</button>
+        <button class="nav-link" data-view="admin"><span>⚙</span> Admin dashboard</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="secure-note"><span>◈</span><b>Secure workspace</b><small>Your services are managed in one
+            place.</small></div>
+        <button class="nav-link" id="sidebarSignOut"><span>↪</span> Sign out</button>
+        <small class="sidebar-version">ProxyHub · <span id="year"></span></small>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="mobileMenuButton" aria-label="Open navigation">☰</button>
+        <div class="page-search"><span>⌕</span><input id="globalSearch" type="search"
+            placeholder="Search proxies, orders..." aria-label="Search"></div>
+        <div class="account-controls">
+          <button class="icon-button" data-view="notifications" aria-label="Notifications">♧<i
+              id="notificationDot"></i></button>
+          <span id="accountStatus" aria-live="polite">Not signed in</span>
+          <button class="btn btn-outline small" id="authButton" type="button">Sign in</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="page-view active" id="view-overview">
+          <div class="welcome-row">
+            <div>
+              <div class="eyebrow">PROXYHUB WORKSPACE</div>
+              <h1>Welcome back<span id="welcomeName"></span></h1>
+              <p>Your proxy operations, orders and wallet at a glance.</p>
+            </div>
+            <button class="btn btn-primary" data-view="store">Explore proxies <span>→</span></button>
+          </div>
+          <div class="stat-grid">
+            <article class="stat-card"><span class="stat-icon blue-icon">▣</span>
+              <div><small>Total orders</small><strong id="totalOrders">0</strong><span class="stat-foot">Across your
+                  account</span></div>
+            </article>
+            <article class="stat-card"><span class="stat-icon green-icon">◉</span>
+              <div><small>Active proxies</small><strong id="activeProxies">0</strong><span class="stat-foot">Ready for
+                  your use</span></div>
+            </article>
+            <article class="stat-card"><span class="stat-icon amber-icon">◷</span>
+              <div><small>Expired proxies</small><strong id="expiredProxies">0</strong><span
+                  class="stat-foot">Historical assignments</span></div>
+            </article>
+            <article class="stat-card wallet-stat"><span class="stat-icon violet-icon">◈</span>
+              <div><small>Wallet balance</small><strong id="overviewBalance">KES 0</strong><button class="inline-link"
+                  data-view="wallet">Manage wallet →</button></div>
+            </article>
+          </div>
+          <div class="content-grid">
+            <article class="surface-panel">
+              <div class="panel-heading">
+                <div>
+                  <h2>Popular proxy categories</h2>
+                  <p>Choose the right connection for your workflow.</p>
+                </div><button class="text-button" data-view="store">Browse marketplace →</button>
+              </div>
+              <div id="categoryTiles" class="category-tiles"></div>
+            </article>
+            <article class="surface-panel">
+              <div class="panel-heading">
+                <div>
+                  <h2>Account activity</h2>
+                  <p>Latest wallet and service updates.</p>
+                </div>
+              </div>
+              <div id="recentActivity" class="activity-list">
+                <div class="empty-state">Sign in to see your recent activity.</div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="page-view" id="view-dashboard">
+          <div class="page-title">
+            <div class="eyebrow">YOUR WORKSPACE</div>
+            <h1>Dashboard</h1>
+            <p>Track active assignments, recent purchases and account activity.</p>
+          </div>
+          <div class="content-grid">
+            <article class="surface-panel">
+              <div class="panel-heading">
+                <div>
+                  <h2>Recent orders</h2>
+                  <p>Your latest proxy assignments.</p>
+                </div><button class="text-button" data-view="orders">View all →</button>
+              </div>
+              <div id="dashboardOrders" class="order-list"></div>
+            </article>
+            <article class="surface-panel">
+              <div class="panel-heading">
+                <div>
+                  <h2>Wallet activity</h2>
+                  <p>Recent credits and deductions.</p>
+                </div><button class="text-button" data-view="wallet">Open wallet →</button>
+              </div>
+              <div id="dashboardLedger" class="activity-list"></div>
+            </article>
+          </div>
+          <article class="surface-panel chart-panel">
+            <div class="panel-heading">
+              <div>
+                <h2>Wallet activity trend</h2>
+                <p>Daily net wallet movements over the last seven days.</p>
+              </div><span class="chart-legend"><i></i> Net activity (KES)</span>
+            </div>
+            <div id="activityChart" class="activity-chart" role="img" aria-label="Seven-day wallet activity chart">
+            </div>
+          </article>
+        </section>
+
+        <section class="page-view" id="view-store">
+          <div class="page-title">
+            <div class="eyebrow">PROXY MARKETPLACE</div>
+            <h1>Find your proxy</h1>
+            <p>Compare proxy types and regions. All offers are billed for 30 days.</p>
+          </div>
+          <div class="filter-bar"><label>Search<input id="catalogSearch" type="search"
+                placeholder="Search by name or location"></label><label>Location<select id="countryFilter">
+                <option value="">All locations</option>
+              </select></label><label>Price<select id="priceFilter">
+                <option value="">Any price</option>
+                <option value="under5">Under $5 / month</option>
+                <option value="5to10">$5–$10 / month</option>
+                <option value="over10">Over $10 / month</option>
+              </select></label><label>Sort<select id="sortFilter">
+                <option value="recommended">Recommended</option>
+                <option value="price-low">Price: low to high</option>
+                <option value="price-high">Price: high to low</option>
+              </select></label></div>
+          <div class="store-meta"><span id="catalogCount">Loading proxy offers…</span><span>USD display · wallet
+              checkout in KES</span></div>
+          <div id="proxyCatalogGrid" class="proxy-grid">
+            <div class="loading">Loading proxy offers…</div>
+          </div>
+        </section>
+
+        <section class="page-view" id="view-category">
+          <button class="back-link" data-view="store">← All proxy categories</button>
+          <div class="page-title">
+            <div class="eyebrow">PROXY CATEGORY</div>
+            <h1 id="categoryTitle">Proxy packages</h1>
+            <p id="categoryDescription"></p>
+          </div>
+          <div class="filter-bar category-filters"><label>Location<select id="categoryCountryFilter">
+                <option value="">All locations</option>
+              </select></label><label>Sort<select id="categorySortFilter">
+                <option value="recommended">Recommended</option>
+                <option value="price-low">Price: low to high</option>
+                <option value="price-high">Price: high to low</option>
+              </select></label></div>
+          <div id="categoryCatalogGrid" class="proxy-grid"></div>
+        </section>
+
+        <section class="page-view" id="view-orders">
+          <div class="page-title">
+            <div class="eyebrow">SERVICE MANAGEMENT</div>
+            <h1>Order history</h1>
+            <p>Manage your active and previous proxy assignments.</p>
+          </div>
+          <div id="proxyOrdersList" class="service-list">
+            <div class="empty-state">Sign in to load your proxy orders.</div>
+          </div>
+          <article class="surface-panel legacy-order-panel">
+            <div class="panel-heading">
+              <div>
+                <h2>Existing plan orders</h2>
+                <p>Look up orders placed through the original ProxyHub checkout.</p>
+              </div>
+            </div>
+            <div class="lookup-card">
+              <form id="lookupForm"><input id="lookupId" placeholder="Order reference, e.g. PH-AB12CD34EF"
+                  required><button class="btn btn-dark" type="submit">Check status</button></form>
+              <div id="lookupResult" class="lookup-result" aria-live="polite"></div>
+            </div>
+          </article>
+        </section>
+
+        <section class="page-view" id="view-wallet">
+          <div class="page-title">
+            <div class="eyebrow">PROXY WALLET</div>
+            <h1>Your balance</h1>
+            <p>Top up securely and use your balance to purchase proxy packages.</p>
+          </div>
+          <div class="wallet-layout">
+            <article class="wallet-card"><span>AVAILABLE BALANCE</span><strong id="walletBalance">KES
+                0</strong><small>Balance updates after verified payment only.</small></article>
+            <article class="surface-panel topup-panel">
+              <h2>Add funds</h2>
+              <p>Top-ups are processed securely by Paystack.</p>
+              <form id="topupForm"><label>Amount in KES<input id="topupAmount" type="number" min="100" max="500000"
+                    step="1" value="1000" required></label><button class="btn btn-primary" id="topupButton"
+                  type="submit">Continue to Paystack</button>
+                <div id="topupMessage" class="message" aria-live="polite"></div>
+              </form>
+            </article>
+          </div>
+          <article class="surface-panel">
+            <div class="panel-heading">
+              <div>
+                <h2>Transaction history</h2>
+                <p>Wallet top-ups and proxy purchase deductions.</p>
+              </div>
+            </div>
+            <div id="walletLedger" class="activity-list"></div>
+          </article>
+        </section>
+
+        <section class="page-view" id="view-support">
+          <div class="page-title">
+            <div class="eyebrow">CUSTOMER CARE</div>
+            <h1>Support tickets</h1>
+            <p>Tell us what you need help with. Your request will be linked to your verified account.</p>
+          </div>
+          <article class="surface-panel">
+            <form id="supportForm" class="support-form"><label>Subject<input id="ticketSubject" maxlength="120"
+                  required></label><label>How can we help?<textarea id="ticketMessage" rows="5" maxlength="2000"
+                  required></textarea></label><button class="btn btn-primary" type="submit">Create support
+                ticket</button>
+              <div id="supportMessage" class="message" aria-live="polite"></div>
+            </form>
+          </article>
+          <article class="surface-panel">
+            <div class="panel-heading">
+              <div>
+                <h2>Your support requests</h2>
+                <p>Updates from ProxyHub support.</p>
+              </div>
+            </div>
+            <div id="ticketList" class="activity-list"></div>
+          </article>
+        </section>
+
+        <section class="page-view" id="view-notifications">
+          <div class="page-title">
+            <div class="eyebrow">ACCOUNT UPDATES</div>
+            <h1>Notifications</h1>
+            <p>Important service and payment events for your account.</p>
+          </div>
+          <div id="notificationsList" class="surface-panel activity-list">
+            <div class="empty-state">Sign in to load notifications.</div>
+          </div>
+        </section>
+
+        <section class="page-view" id="view-account">
+          <div class="page-title">
+            <div class="eyebrow">ACCOUNT SETTINGS</div>
+            <h1>My account</h1>
+            <p>Manage your verified email identity.</p>
+          </div>
+          <article class="surface-panel account-card"><span class="profile-avatar">P</span>
+            <div><small>Verified email address</small><strong id="accountEmail">Sign in to view your account</strong>
+              <p>ProxyHub uses email verification codes to protect your account.</p>
+            </div><button class="btn btn-outline" id="accountAuthButton" type="button">Sign in</button>
+          </article>
+        </section>
+
+        <section class="page-view" id="view-policies">
+          <div class="page-title">
+            <div class="eyebrow">POLICIES & DOCUMENTATION</div>
+            <h1>FAQ & rules</h1>
+            <p>Service terms and practical guidance for your proxies.</p>
+          </div>
+          <div class="policy-grid">
+            <article class="surface-panel">
+              <h2>Replacement policy</h2>
+              <p>Report service issues within 15 minutes after proxy credentials are first delivered. Include a clear
+                issue description. A support administrator reviews requests; an approved replacement is limited to one
+                per order.</p>
+            </article>
+            <article class="surface-panel">
+              <h2>Payments and wallet</h2>
+              <p>Wallet funds are credited only after Paystack verifies a successful transaction against the expected
+                amount, currency and customer email. Confirmed wallet purchases are recorded in your order history.</p>
+            </article>
+            <article class="surface-panel">
+              <h2>Proxy use</h2>
+              <p>Use proxy services lawfully and follow the applicable provider and destination-service terms. Do not
+                use the service for fraud, harassment, unauthorized access or evading legal restrictions.</p>
+            </article>
+            <article class="surface-panel">
+              <h2>Refunds and support</h2>
+              <p>Contact support with your order reference before requesting a refund. Refund eligibility depends on the
+                service status and applicable law; wallet balance is not a substitute for a refund policy.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="page-view" id="view-refunds">
+          <div class="page-title">
+            <div class="eyebrow">CUSTOMER PROTECTION</div>
+            <h1>Refund policy</h1>
+            <p>Clear payment records and a support-led review process.</p>
+          </div>
+          <article class="surface-panel">
+            <h2>How refunds are handled</h2>
+            <p>Wallet top-ups are credited only after payment-provider confirmation. Refund requests for proxy orders
+              should be submitted through a support ticket with the order reference. Administrators can refund
+              unfulfilled orders to the ProxyHub wallet; provider-side cash refunds must be handled through the original
+              payment provider. Requests relating to an assigned proxy are reviewed individually and remain subject to
+              applicable consumer law.</p>
+            <p><b>Before launch:</b> Replace this starter policy with your business's reviewed terms, eligibility rules,
+              timelines and contact details.</p>
+          </article>
+        </section>
+
+        <section class="page-view" id="view-terms">
+          <div class="page-title">
+            <div class="eyebrow">SERVICE AGREEMENT</div>
+            <h1>Terms & conditions</h1>
+            <p>Draft service terms for review before commercial launch.</p>
+          </div>
+          <article class="surface-panel">
+            <h2>Responsible proxy use</h2>
+            <p>Customers are responsible for lawful use of proxy services, safeguarding assigned credentials and
+              complying with applicable laws and third-party platform terms. ProxyHub may suspend services associated
+              with abuse, fraud, unauthorized access or unlawful activity. Service specifications and availability
+              depend on the assigned provider. Payments, replacements, expirations and refunds are governed by the final
+              published terms.</p>
+            <p><b>Before launch:</b> Obtain jurisdiction-specific legal review, publish the legal entity and contact
+              details, and define billing, cancellation, privacy and acceptable-use terms.</p>
+          </article>
+        </section>
+
+        <section class="page-view" id="view-docs">
+          <div class="page-title">
+            <div class="eyebrow">GETTING STARTED</div>
+            <h1>Documentation</h1>
+            <p>Use and manage your ProxyHub services.</p>
+          </div>
+          <div class="policy-grid">
+            <article class="surface-panel">
+              <h2>1. Create your account</h2>
+              <p>Enter your email and verify the one-time code sent to your inbox.</p>
+            </article>
+            <article class="surface-panel">
+              <h2>2. Add wallet funds</h2>
+              <p>Choose an amount and complete secure Paystack checkout. Your balance updates after server-side payment
+                verification.</p>
+            </article>
+            <article class="surface-panel">
+              <h2>3. Choose a package</h2>
+              <p>Filter by category and location, then place an order using your wallet balance.</p>
+            </article>
+            <article class="surface-panel">
+              <h2>4. Connect and test</h2>
+              <p>Once an administrator assigns your service, retrieve the endpoint and credentials from Order History.
+                Report test issues within 15 minutes.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="page-view" id="view-contact">
+          <div class="page-title">
+            <div class="eyebrow">SUPPORT CENTER</div>
+            <h1>Contact support</h1>
+            <p>Create a secure support ticket and our team can follow up on your account.</p>
+          </div><button class="btn btn-primary" data-view="support">Open a support ticket</button>
+        </section>
+
+        <section class="page-view" id="view-legacy-plans">
+          <div class="page-title">
+            <div class="eyebrow">FLEXIBLE ACCESS</div>
+            <h1>Hourly & long-term plans</h1>
+            <p>Choose short access from KES 80 or save with multi-month plans up to one year. Prices are in Kenyan shillings.</p>
+          </div>
+          <div class="plans" id="plansGrid">
+            <div class="loading">Loading plans…</div>
+          </div>
+        </section>
+
+        <section class="page-view" id="view-admin">
+          <div class="page-title">
+            <div class="eyebrow">OPERATIONS</div>
+            <h1>Admin dashboard</h1>
+            <p>Protected operations for order fulfillment and replacement decisions.</p>
+          </div>
+          <article class="surface-panel admin-login">
+            <form id="adminLoginForm"><label>Admin API key<input id="adminKey" type="password"
+                  autocomplete="current-password" required></label><button class="btn btn-dark" type="submit">Load admin
+                workspace</button>
+              <div id="adminMessage" class="message" aria-live="polite"></div>
+            </form>
+          </article>
+          <div id="adminWorkspace" hidden>
+            <div class="stat-grid" id="adminMetricCards"></div>
+            <article class="surface-panel">
+              <div class="panel-heading">
+                <div>
+                  <h2>Proxy orders and replacements</h2>
+                  <p>Fulfill queued orders or review customer replacement requests.</p>
+                </div><button class="btn btn-outline small" id="refreshAdmin" type="button">Refresh</button>
+              </div>
+              <div id="adminOrders" class="admin-order-list"></div>
+            </article>
+            <div class="content-grid">
+              <article class="surface-panel">
+                <div class="panel-heading">
+                  <div>
+                    <h2>Catalog & packages</h2>
+                    <p>Adjust price, duration and availability for proxy offers.</p>
+                  </div>
+                </div>
+                <div id="adminProducts" class="admin-order-list"></div>
+              </article>
+              <article class="surface-panel">
+                <div class="panel-heading">
+                  <div>
+                    <h2>Add proxy package</h2>
+                    <p>Create a new country/category offer.</p>
+                  </div>
+                </div>
+                <form id="adminProductForm" class="admin-product-form">
+                  <label>Product ID<input name="id" placeholder="canada-premium-30d" required></label>
+                  <label>Category ID<input name="categoryId" placeholder="premium-residential" required></label>
+                  <label>Category name<input name="category" required></label>
+                  <label>Country ID<input name="countryId" placeholder="canada" required></label>
+                  <label>Country name<input name="country" required></label>
+                  <label>Proxy type<input name="type" placeholder="Residential" required></label>
+                  <label>Rotation details<input name="rotation" placeholder="Sticky sessions" required></label>
+                  <label>Duration (days)<input name="durationDays" type="number" min="1" max="365" value="30"
+                      required></label>
+                  <label>Price (KES)<input name="priceKes" type="number" min="1" required></label>
+                  <button class="btn btn-primary" type="submit">Add package</button>
+                  <div id="adminProductMessage" class="message" aria-live="polite"></div>
+                </form>
+              </article>
+            </div>
+            <div class="content-grid">
+              <article class="surface-panel">
+                <div class="panel-heading">
+                  <div>
+                    <h2>Recent wallet top-ups</h2>
+                    <p>Payment states are server-verified.</p>
+                  </div>
+                </div>
+                <div id="adminTopups" class="activity-list"></div>
+              </article>
+              <article class="surface-panel">
+                <div class="panel-heading">
+                  <div>
+                    <h2>Support queue</h2>
+                    <p>Customer requests linked to verified accounts.</p>
+                  </div>
+                </div>
+                <div id="adminTickets" class="admin-order-list"></div>
+              </article>
+            </div>
+            <article class="surface-panel">
+              <div class="panel-heading">
+                <div>
+                  <h2>Customer accounts</h2>
+                  <p>Recently registered verified customers.</p>
+                </div>
+              </div>
+              <div id="adminCustomers" class="admin-order-list"></div>
+            </article>
+          </div>
+        </section>
+      </main>
+      <footer class="app-footer">© <span id="footerYear"></span> ProxyHub · Secure proxy services</footer>
+    </div>
+  </div>
+
+  <dialog id="signInDialog" class="checkout-dialog">
+    <form method="dialog" class="dialog-close"><button aria-label="Close">×</button></form>
+    <div class="dialog-head">
+      <div class="eyebrow">EMAIL VERIFICATION</div>
+      <h2>Create account or sign in</h2>
+      <p>Verify with a one-time code. You can optionally set a password for future sign-ins.</p>
+    </div>
+    <form id="requestCodeForm" class="checkout-form">
+      <label>Email address<input id="signInEmail" type="email" autocomplete="email" required maxlength="254"
+          placeholder="you@example.com"></label>
+      <label>Create or change a password (optional)<input id="signupPassword" type="password"
+          autocomplete="new-password" minlength="12" maxlength="128" placeholder="12 characters minimum"></label>
+      <div id="requestCodeMessage" class="message" aria-live="polite"></div>
+      <button class="btn btn-primary full" id="requestCodeButton" type="submit">Verify email and continue</button>
+      <button class="text-button" id="showPasswordLogin" type="button">Sign in with a password instead</button>
+    </form>
+    <form id="passwordLoginForm" class="checkout-form" hidden>
+      <label>Email address<input id="passwordLoginEmail" type="email" autocomplete="email" required maxlength="254"
+          placeholder="you@example.com"></label>
+      <label>Password<input id="passwordLoginPassword" type="password" autocomplete="current-password" required
+          maxlength="128"></label>
+      <div id="passwordLoginMessage" class="message" aria-live="polite"></div>
+      <button class="btn btn-primary full" type="submit">Sign in</button>
+      <button class="text-button" id="showEmailLogin" type="button">Use an email verification code</button>
+    </form>
+    <form id="verifyCodeForm" class="checkout-form" hidden>
+      <p id="codeSentTo" class="message"></p>
+      <label>Six-digit code<input id="signInCode" inputmode="numeric" autocomplete="one-time-code" required
+          pattern="[0-9]{6}" minlength="6" maxlength="6" placeholder="000000"></label>
+      <div id="verifyCodeMessage" class="message" aria-live="polite"></div>
+      <button class="btn btn-primary full" id="verifyCodeButton" type="submit">Verify and sign in</button>
+      <button class="btn btn-outline full" id="changeEmailButton" type="button">Use a different email</button>
+    </form>
+  </dialog>
+
+  <dialog id="checkoutDialog" class="checkout-dialog">
+    <form method="dialog" class="dialog-close"><button aria-label="Close">×</button></form>
+    <div class="dialog-head">
+      <div class="eyebrow">SECURE CHECKOUT</div>
+      <h2>Complete your order</h2>
+      <p id="chosenPlan"></p>
+    </div>
+    <form id="checkoutForm" class="checkout-form">
+      <input type="hidden" id="packageId">
+      <label>Full name<input id="customerName" autocomplete="name" required minlength="2"
+          placeholder="Your name"></label>
+      <p id="checkoutAccountEmail" class="message"></p>
+      <div id="paymentMethods" class="payment-methods" role="radiogroup" aria-label="Payment method"></div>
+      <div id="mpesaPhoneField">
+        <label>M-Pesa phone number<input id="customerPhone" type="tel" inputmode="numeric" pattern="2547[0-9]{8}"
+            placeholder="2547XXXXXXXX"><small>Use Kenyan format, for example 2547XXXXXXXX.</small></label>
+      </div>
+      <div id="checkoutMessage" class="message" aria-live="polite"></div>
+      <button class="btn btn-primary full" type="submit" id="payButton">Continue to payment</button>
+      <p class="fine-print">Only pay using the official payment provider checkout. Proxy access should be activated
+        after the server confirms payment.</p>
+    </form>
+  </dialog>
+  <dialog id="replacementDialog" class="checkout-dialog">
+    <form method="dialog" class="dialog-close"><button aria-label="Close">×</button></form>
+    <div class="dialog-head">
+      <div class="eyebrow">15-MINUTE TEST WINDOW</div>
+      <h2>Request a replacement</h2>
+      <p>Tell us what failed. The support team will review your request and assign a replacement if approved.</p>
+    </div>
+    <form id="replacementForm" class="checkout-form"><input type="hidden" id="replacementOrderId"><label>What issue are
+        you experiencing?<textarea id="replacementReason" rows="4" minlength="10" maxlength="500"
+          required></textarea></label>
+      <p class="fine-print">One approved replacement is available per order. Requests must be sent within 15 minutes
+        after delivery.</p>
+      <div id="replacementMessage" class="message" aria-live="polite"></div><button class="btn btn-primary full"
+        type="submit" id="replacementSubmit">Send replacement request</button>
+    </form>
+  </dialog>
+  <script src="/app.js"></script>
+</body>
+
+</html>
